@@ -1,0 +1,19 @@
+{"type": "system", "session_id": "cc-001", "cwd": "/work/shop-api", "model": "claude-sonnet-4", "ts": 1}
+{"type": "user", "ts": 2, "text": "The checkout tests fail after the discount refactor. Find and fix the bug."}
+{"type": "tool_use", "id": "t1", "name": "Bash", "input": {"command": "pytest tests/ -x"}, "ts": 3}
+{"type": "tool_result", "tool_use_id": "t1", "exit_code": 1, "output": "FAILED tests/test_checkout.py::test_discount - assert 80.0 == 90.0", "ts": 4}
+{"type": "tool_use", "id": "t2", "name": "Read", "input": {"path": "shop/pricing.py"}, "approved": true, "ts": 5}
+{"type": "tool_result", "tool_use_id": "t2", "output": "def apply_discount(...)", "ts": 6}
+{"type": "tool_use", "id": "t3", "name": "Grep", "input": {"pattern": "apply_discount"}, "approved": true, "ts": 7}
+{"type": "tool_result", "tool_use_id": "t3", "output": "shop/pricing.py:4", "ts": 8}
+{"type": "tool_use", "id": "t4", "name": "Read", "input": {"path": "tests/test_checkout.py"}, "approved": true, "ts": 9}
+{"type": "tool_result", "tool_use_id": "t4", "output": "def test_discount(): ...", "ts": 10}
+{"type": "tool_use", "id": "t5", "name": "Edit", "input": {"path": "shop/pricing.py"}, "ts": 11}
+{"type": "tool_result", "tool_use_id": "t5", "output": "ok", "ts": 12}
+{"type": "tool_use", "id": "t6", "name": "Bash", "input": {"command": "pytest tests/ -x"}, "ts": 13}
+{"type": "tool_result", "tool_use_id": "t6", "exit_code": 0, "output": "12 passed", "ts": 14}
+{"type": "tool_use", "id": "t7", "name": "Bash", "input": {"command": "git add -A"}, "ts": 15}
+{"type": "tool_result", "tool_use_id": "t7", "exit_code": 0, "output": "", "ts": 16}
+{"type": "tool_use", "id": "t8", "name": "Bash", "input": {"command": "git commit -m \"fix double discount in apply_discount\""}, "ts": 17}
+{"type": "tool_result", "tool_use_id": "t8", "exit_code": 0, "output": "[main 3f2a9c1] fix double discount", "ts": 18}
+{"type": "assistant", "ts": 19, "text": "Fixed: the discount was applied twice. Tests pass and the change is committed."}

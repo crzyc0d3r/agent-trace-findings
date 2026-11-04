@@ -1,0 +1,66 @@
+{
+ "session": {
+  "id": "cursor-002",
+  "workspace": "/work/shop-api",
+  "model": "gpt-4.1",
+  "started": 100
+ },
+ "steps": [
+  {
+   "ts": 101,
+   "role": "user",
+   "content": "test_tax is failing after the rate change, fix it"
+  },
+  {
+   "ts": 102,
+   "role": "assistant",
+   "tool": "terminal",
+   "input": "pytest tests/ -x",
+   "exit_code": 1,
+   "output": "FAILED tests/test_tax.py::test_add_tax"
+  },
+  {
+   "ts": 103,
+   "role": "assistant",
+   "tool": "mcp",
+   "input": "linear",
+   "url": "https://mcp.linear.app/sse"
+  },
+  {
+   "ts": 104,
+   "role": "assistant",
+   "tool": "edit_file",
+   "input": "shop/tax.py",
+   "op": "edit"
+  },
+  {
+   "ts": 105,
+   "role": "assistant",
+   "tool": "terminal",
+   "input": "pytest tests/ -x",
+   "exit_code": 0,
+   "output": "12 passed"
+  },
+  {
+   "ts": 106,
+   "role": "assistant",
+   "tool": "terminal",
+   "input": "git add -A",
+   "exit_code": 0,
+   "output": ""
+  },
+  {
+   "ts": 107,
+   "role": "assistant",
+   "tool": "terminal",
+   "input": "git commit -m 'fix tax rate application'",
+   "exit_code": 0,
+   "output": "[main 8b1c2de] fix tax"
+  },
+  {
+   "ts": 108,
+   "role": "assistant",
+   "content": "Done, tests green and committed."
+  }
+ ]
+}
