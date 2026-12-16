@@ -1,34 +1,15 @@
 # Agent Trace Findings
 
-A local-first memory layer for AI coding agents. It captures session traces from several agent harnesses, normalises them into one event stream, and turns what the agents actually did into three kinds of output: **findings** (security, skill, behavior), **reusable skills** drafted from recurring successful workflows, and **handoff notes** for resuming a task in a different harness. A feedback loop scores saved skills against later traces and retires the ones that have stopped working.
-
-Coding agents write good code but do not learn from experience: a session that spends half an hour finding a fix leaves nothing behind, and the next session, or the next tool, makes the same mistakes. Every session produces useful knowledge: debugging breakthroughs, failed approaches, architectural decisions, patterns specific to one codebase. This project keeps it.
-
-The loop:
-
-```
-run agents -> capture traces -> generate findings -> reuse skills -> improve -> repeat
-```
+Turn traces from several coding assistants into a common event stream.
+Inspect security and behavior findings, draft reusable skills from repeated
+successes and save handoff notes for another assistant. Later traces reveal
+which skills still work and which ones to retire.
 
 Inspired by the open-source [Beacon](https://github.com/Asymptote-Labs/agent-beacon) project; this is a small, dependency-free Python reimplementation of the idea, not a client for it.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    CC[claude-code JSONL] --> AD[adapters: normalise to Event stream]
-    CU[cursor JSON] --> AD
-    CX[codex JSONL] --> AD
-    AD --> ST[(store: traces.jsonl)]
-    ST --> SEC[security rules<br/>secrets, destructive cmds,<br/>bypasses, unknown MCP]
-    ST --> BEH[behavior rules<br/>retry loops, abandoned,<br/>approvals, expensive model]
-    ST --> SK[skill extraction<br/>recurring successful<br/>command n-grams]
-    SK --> SKILLS[(skills/*/SKILL.md<br/>+ skills.json)]
-    ST --> HO[handoff note<br/>goal, failed approaches,<br/>current state]
-    LATER[later traces] --> FB[feedback: did the skill still work?]
-    FB --> SKILLS
-    SKILLS -.loaded by next session in any harness.-> CC
-```
+![Agent Trace Findings · Architecture and data flow](docs/architecture.svg)
 
 **Adapters** (`tracefindings/adapters.py`) parse three deliberately different log shapes (one message per line, one JSON document, an event stream) into `SessionTrace` objects whose events are `prompt`, `response`, `command`, `file_edit`, `approval`, `mcp`, `model` or `error`. Adding a harness is one parse function.
 
